@@ -1,0 +1,173 @@
+default_provider: anthropic
+providers:
+  anthropic:
+    structure_detection:
+      litellm_id: anthropic/claude-sonnet-4-5
+      max_tokens: 4096
+      temperature: 0
+
+    proof_deep_dive:
+      litellm_id: anthropic/claude-sonnet-4-5
+      max_tokens: 8192
+      temperature: 0.2
+
+    section_walkthrough:
+      litellm_id: anthropic/claude-haiku-3-5
+      max_tokens: 4096
+      temperature: 0.3
+
+    prerequisites:
+      litellm_id: anthropic/claude-haiku-3-5
+      max_tokens: 4096
+      temperature: 0.2
+
+    equation_glossary:
+      litellm_id: anthropic/claude-haiku-3-5
+      max_tokens: 3000
+      temperature: 0.2
+
+    overview:
+      litellm_id: anthropic/claude-haiku-3-5
+      max_tokens: 3000
+      temperature: 0.3
+
+    quality_check:
+      litellm_id: openai/gpt-4o-mini
+      max_tokens: 1000
+      temperature: 0
+
+    synthesis:
+      litellm_id: anthropic/claude-sonnet-4-5
+      max_tokens: 6000
+      temperature: 0.2
+
+  google:
+    structure_detection:
+      litellm_id: gemini/gemini-2.5-flash
+      max_tokens: 4096
+      temperature: 0
+
+    proof_deep_dive:
+      litellm_id: gemini/gemini-2.5-flash
+      max_tokens: 8192
+      temperature: 0.2
+
+    section_walkthrough:
+      litellm_id: gemini/gemini-2.5-flash-lite
+      max_tokens: 4096
+      temperature: 0.3
+
+    prerequisites:
+      litellm_id: gemini/gemini-2.5-flash-lite
+      max_tokens: 4096
+      temperature: 0.2
+
+    equation_glossary:
+      litellm_id: gemini/gemini-2.5-flash-lite
+      max_tokens: 3000
+      temperature: 0.2
+
+    overview:
+      litellm_id: gemini/gemini-2.5-flash-lite
+      max_tokens: 3000
+      temperature: 0.3
+
+    quality_check:
+      litellm_id: gemini/gemini-2.5-flash-lite
+      max_tokens: 1000
+      temperature: 0
+
+    synthesis:
+      litellm_id: gemini/gemini-2.5-flash
+      max_tokens: 6000
+      temperature: 0.2
+
+  openai:
+    structure_detection:
+      litellm_id: openai/gpt-4o-mini
+      max_tokens: 4096
+      temperature: 0
+
+    proof_deep_dive:
+      litellm_id: openai/gpt-4o-mini
+      max_tokens: 4096
+      temperature: 0.2
+
+    section_walkthrough:
+      litellm_id: openai/gpt-4o-mini
+      max_tokens: 4096
+      temperature: 0.3
+
+    prerequisites:
+      litellm_id: openai/gpt-4o-mini
+      max_tokens: 4096
+      temperature: 0.2
+
+    equation_glossary:
+      litellm_id: openai/gpt-4o-mini
+      max_tokens: 3000
+      temperature: 0.2
+
+    overview:
+      litellm_id: openai/gpt-4o-mini
+      max_tokens: 3000
+      temperature: 0.3
+
+    quality_check:
+      litellm_id: openai/gpt-4o-mini
+      max_tokens: 1000
+      temperature: 0
+
+    synthesis:
+      litellm_id: openai/gpt-4o-mini
+      max_tokens: 4096
+      temperature: 0.
+      
+  groq:
+    structure_detection:
+      litellm_id: groq/llama-3.3-70b-versatile
+      max_tokens: 1500
+      temperature: 0
+
+    proof_deep_dive:
+      litellm_id: groq/llama-3.3-70b-versatile
+      max_tokens: 1500
+      temperature: 0.2
+
+    section_walkthrough:
+      litellm_id: groq/llama-3.1-8b-instant
+      max_tokens: 800
+      temperature: 0.3
+
+    prerequisites:
+      litellm_id: groq/llama-3.1-8b-instant
+      max_tokens: 600
+      temperature: 0.2
+
+    equation_glossary:
+      litellm_id: groq/llama-3.1-8b-instant
+      max_tokens: 512
+      temperature: 0.2
+
+    overview:
+      litellm_id: groq/llama-3.1-8b-instant
+      max_tokens: 800
+      temperature: 0.3
+
+    quality_check:
+      litellm_id: groq/llama-3.1-8b-instant
+      max_tokens: 300
+      temperature: 0
+
+    synthesis:
+      litellm_id: groq/llama-3.3-70b-versatile
+      max_tokens: 1500
+      temperature: 0.2
+
+budget:
+  daily_token_limit: 500000
+  soft_warning_threshold: 0.75
+  hard_stop_threshold: 0.95
+
+extraction:
+  quality_threshold: 0.55
