@@ -1,4 +1,4 @@
-from typing import List, Literal, Optional, TypedDict
+from typing import Any, List, Literal, Optional, TypedDict
 
 
 class TheoremChunk(TypedDict):
@@ -45,3 +45,4 @@ class AgentState(TypedDict):
     human_input_reason: Optional[str]
     human_input_response: Optional[str]
     final_notes_path: Optional[str]
+    qc_results: dict  # keyed by node id; values are dataclasses.asdict(QCResult)
