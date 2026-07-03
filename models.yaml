@@ -41,6 +41,11 @@ providers:
       max_tokens: 6000
       temperature: 0.2
 
+    latex_repair:
+      litellm_id: anthropic/claude-haiku-3-5
+      max_tokens: 200
+      temperature: 0
+
   google:
     structure_detection:
       litellm_id: gemini/gemini-2.5-flash
@@ -82,6 +87,11 @@ providers:
       max_tokens: 6000
       temperature: 0.2
 
+    latex_repair:
+      litellm_id: gemini/gemini-2.5-flash-lite
+      max_tokens: 200
+      temperature: 0
+
   openai:
     structure_detection:
       litellm_id: openai/gpt-4o-mini
@@ -122,7 +132,12 @@ providers:
       litellm_id: openai/gpt-4o-mini
       max_tokens: 4096
       temperature: 0.
-      
+
+    latex_repair:
+      litellm_id: openai/gpt-4o-mini
+      max_tokens: 200
+      temperature: 0
+
   groq:
     structure_detection:
       litellm_id: groq/llama-3.3-70b-versatile
@@ -163,6 +178,11 @@ providers:
       litellm_id: groq/llama-3.3-70b-versatile
       max_tokens: 1500
       temperature: 0.2
+
+    latex_repair:
+      litellm_id: groq/llama-3.1-8b-instant
+      max_tokens: 200
+      temperature: 0
 
 budget:
   daily_token_limit: 500000
