@@ -22,4 +22,24 @@ Convergence rate proofs · Regret bounds · Bounding expectations/variances ·
 Smoothness and Lipschitz arguments · Strong convexity · Telescoping sums ·
 Union bounds · PAC-learning / sample complexity
 When these appear: name the technique, explain the trick, not just the algebra.
+
+## Mathematical Formatting
+
+These rules are enforced by automated QC after every generation step. Violations trigger automatic retry; repeated violations escalate to human review.
+
+**Delimiters — use LaTeX, never plain text:**
+- Inline math: `$...$` — e.g. write $O(1/t)$, $x^T y$, $\\sum_i x_i$, $\\arg\\min_x f(x)$
+- Display math: `$$...$$` for standalone equations
+- Never write bare expressions like O(1/t), x^T y, sum_i x_i
+
+**Fidelity — reproduce, don't paraphrase:**
+- Every equation from the source must appear verbatim in LaTeX form. Prose explanation accompanies equations; it never substitutes for them.
+- If a theorem, lemma, proof, or derivation contains equations, include every equation in LaTeX.
+
+**Symbol preservation:**
+- Symbol names must match the source exactly. Never rename variables (e.g. do not replace $\\theta$ with $x$, or $\\mathbf{w}$ with $v$).
+
+**MathJax compatibility:**
+- Output must render correctly in MathJax and Obsidian.
+- Do not define macros inline with \\newcommand or \\def — MathJax does not support inline macro definitions.
 """

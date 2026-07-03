@@ -8,3 +8,9 @@ uv.lock
 *.sqlite3
 *.log
 *.jsonl
+.claude/*
+vault_test/
+graphify-out/cache/
+graphify-out/cost.json
+graphify-out/.graphify_python
+graphify-out/.graphify_root

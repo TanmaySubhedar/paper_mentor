@@ -1,0 +1,222 @@
+{
+  "papermentor/__init__.py": {
+    "mtime": 1781604934.9992304,
+    "ast_hash": "75dbf0224cf413f9634fd5d0a2c562f2",
+    "semantic_hash": "75dbf0224cf413f9634fd5d0a2c562f2"
+  },
+  "papermentor/agent/__init__.py": {
+    "mtime": 1781604577.0717478,
+    "ast_hash": "e3c09f82391545b2c22d0ed62ea053cd",
+    "semantic_hash": "e3c09f82391545b2c22d0ed62ea053cd"
+  },
+  "papermentor/agent/graph.py": {
+    "mtime": 1782281109.026729,
+    "ast_hash": "7a1b0159f20d3ee79bf7e9385dd91968",
+    "semantic_hash": "7a1b0159f20d3ee79bf7e9385dd91968"
+  },
+  "papermentor/agent/prompts/__init__.py": {
+    "mtime": 1781689104.964384,
+    "ast_hash": "eb340ee84d53ea20885f83732d9cf74c",
+    "semantic_hash": "eb340ee84d53ea20885f83732d9cf74c"
+  },
+  "papermentor/agent/prompts/section1_overview.py": {
+    "mtime": 1781605384.3571076,
+    "ast_hash": "52d07b74a545de0515344de705b8eaf0",
+    "semantic_hash": "52d07b74a545de0515344de705b8eaf0"
+  },
+  "papermentor/agent/prompts/section2_prereqs.py": {
+    "mtime": 1781605519.8464882,
+    "ast_hash": "88b61ba09aa87e3e5a9288198b2aae6b",
+    "semantic_hash": "88b61ba09aa87e3e5a9288198b2aae6b"
+  },
+  "papermentor/agent/prompts/section3_walkthrough.py": {
+    "mtime": 1781605519.8549883,
+    "ast_hash": "84de867b33fd6bb572effa51e2ba8db9",
+    "semantic_hash": "84de867b33fd6bb572effa51e2ba8db9"
+  },
+  "papermentor/agent/prompts/section4_proof.py": {
+    "mtime": 1781605519.884702,
+    "ast_hash": "2cb1503b44b08041f70f9b29185969ac",
+    "semantic_hash": "2cb1503b44b08041f70f9b29185969ac"
+  },
+  "papermentor/agent/prompts/section5_glossary.py": {
+    "mtime": 1781605519.884702,
+    "ast_hash": "20a80168bd65db6583b51b5d48a1a62b",
+    "semantic_hash": "20a80168bd65db6583b51b5d48a1a62b"
+  },
+  "papermentor/agent/prompts/section6_7_synthesis.py": {
+    "mtime": 1781605519.8975573,
+    "ast_hash": "70d4dca187aee143058d443992ff44e8",
+    "semantic_hash": "70d4dca187aee143058d443992ff44e8"
+  },
+  "papermentor/agent/prompts/structure_detection.py": {
+    "mtime": 1781689105.0298126,
+    "ast_hash": "f0102d09bcaa3e345e6df3af0515489d",
+    "semantic_hash": "f0102d09bcaa3e345e6df3af0515489d"
+  },
+  "papermentor/agent/prompts/system.py": {
+    "mtime": 1782282807.1076574,
+    "ast_hash": "51962a4fbce3a9e22a17a3e6cfe907d7",
+    "semantic_hash": "51962a4fbce3a9e22a17a3e6cfe907d7"
+  },
+  "papermentor/agent/state.py": {
+    "mtime": 1782281003.9244056,
+    "ast_hash": "a50c646dc58238f920d0b2d5ed3499d2",
+    "semantic_hash": "a50c646dc58238f920d0b2d5ed3499d2"
+  },
+  "papermentor/config.py": {
+    "mtime": 1781690464.6584105,
+    "ast_hash": "6d22e910d83f52533f6c0987627f592d",
+    "semantic_hash": "6d22e910d83f52533f6c0987627f592d"
+  },
+  "papermentor/main.py": {
+    "mtime": 1782281087.3644354,
+    "ast_hash": "3556a2da8387def15ae4c87af69fd9a2",
+    "semantic_hash": "3556a2da8387def15ae4c87af69fd9a2"
+  },
+  "papermentor/qc/__init__.py": {
+    "mtime": 1782280981.346964,
+    "ast_hash": "a44ec799d6c686ef69bcab33ff1d6b18",
+    "semantic_hash": "a44ec799d6c686ef69bcab33ff1d6b18"
+  },
+  "papermentor/qc/core.py": {
+    "mtime": 1782280908.0132163,
+    "ast_hash": "2e5c0f658ee0eb8268c38f0b65adb4a0",
+    "semantic_hash": "2e5c0f658ee0eb8268c38f0b65adb4a0"
+  },
+  "papermentor/qc/feedback.py": {
+    "mtime": 1782282821.1916533,
+    "ast_hash": "1d2e119fa070201f01799b75ca7e3ec5",
+    "semantic_hash": "1d2e119fa070201f01799b75ca7e3ec5"
+  },
+  "papermentor/qc/latex_utils.py": {
+    "mtime": 1782280923.310541,
+    "ast_hash": "5bf5509de3943523d612dda1b5f1adc7",
+    "semantic_hash": "5bf5509de3943523d612dda1b5f1adc7"
+  },
+  "papermentor/qc/profiles.py": {
+    "mtime": 1782280950.0396087,
+    "ast_hash": "e9c7ac7aa275867d15175ae75cc08817",
+    "semantic_hash": "e9c7ac7aa275867d15175ae75cc08817"
+  },
+  "papermentor/qc/runner.py": {
+    "mtime": 1782282828.4679186,
+    "ast_hash": "3811490b8010e200dddb6d1be8a7e387",
+    "semantic_hash": "3811490b8010e200dddb6d1be8a7e387"
+  },
+  "papermentor/qc/validators/__init__.py": {
+    "mtime": 1782280926.4295685,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "papermentor/qc/validators/latex.py": {
+    "mtime": 1782280943.5823174,
+    "ast_hash": "c3ed50159b1a7704aca59618ff0a6a9e",
+    "semantic_hash": "c3ed50159b1a7704aca59618ff0a6a9e"
+  },
+  "papermentor/tools/__init__.py": {
+    "mtime": 1781689104.909701,
+    "ast_hash": "a8e4b6f98746c3d2af69363303d61704",
+    "semantic_hash": "a8e4b6f98746c3d2af69363303d61704"
+  },
+  "papermentor/tools/arxiv.py": {
+    "mtime": 1781695387.9836216,
+    "ast_hash": "375a170052f6efbb83be12af43111161",
+    "semantic_hash": "375a170052f6efbb83be12af43111161"
+  },
+  "papermentor/tools/budget_tracker.py": {
+    "mtime": 1781605519.6827552,
+    "ast_hash": "9765be020bceac583cb0e89bf30fadb2",
+    "semantic_hash": "9765be020bceac583cb0e89bf30fadb2"
+  },
+  "papermentor/tools/concept_registry.py": {
+    "mtime": 1781606504.9305296,
+    "ast_hash": "15aeb4641a2e3b0b8f977fad30baba2a",
+    "semantic_hash": "15aeb4641a2e3b0b8f977fad30baba2a"
+  },
+  "papermentor/tools/generators.py": {
+    "mtime": 1781699900.3279626,
+    "ast_hash": "4c0055a64d2e1f28d3f949dc0d3d96c7",
+    "semantic_hash": "4c0055a64d2e1f28d3f949dc0d3d96c7"
+  },
+  "papermentor/tools/llm_utils.py": {
+    "mtime": 1781698753.3973062,
+    "ast_hash": "1ccf22c5c3ecd9ea531e15c5c932bd05",
+    "semantic_hash": "1ccf22c5c3ecd9ea531e15c5c932bd05"
+  },
+  "papermentor/tools/nougat_runner.py": {
+    "mtime": 1781689681.1810448,
+    "ast_hash": "2ec741a34c3f29ab8ab4927d08424c12",
+    "semantic_hash": "2ec741a34c3f29ab8ab4927d08424c12"
+  },
+  "papermentor/tools/pdf_parser.py": {
+    "mtime": 1781606504.6175265,
+    "ast_hash": "33405113bbcafe6b0ce2092d9ca9b348",
+    "semantic_hash": "33405113bbcafe6b0ce2092d9ca9b348"
+  },
+  "papermentor/tools/structure_detection.py": {
+    "mtime": 1781698753.3277369,
+    "ast_hash": "61baa9e3bf397a2bc58571b171029b0d",
+    "semantic_hash": "61baa9e3bf397a2bc58571b171029b0d"
+  },
+  "papermentor/tools/vault.py": {
+    "mtime": 1781606504.9875593,
+    "ast_hash": "3a7d4773bb8a6ff28f4038b00da86fc7",
+    "semantic_hash": "3a7d4773bb8a6ff28f4038b00da86fc7"
+  },
+  "pyproject.toml": {
+    "mtime": 1782281115.920547,
+    "ast_hash": "52319a2d05ce99f72b441a4f0cd4b29d",
+    "semantic_hash": "52319a2d05ce99f72b441a4f0cd4b29d"
+  },
+  "tests/__init__.py": {
+    "mtime": 1781604579.8250206,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "tests/test_concept_registry.py": {
+    "mtime": 1781604589.9565237,
+    "ast_hash": "8f4bca6414828fffcadd54ab70b03480",
+    "semantic_hash": "8f4bca6414828fffcadd54ab70b03480"
+  },
+  "tests/test_graph.py": {
+    "mtime": 1781604586.6084507,
+    "ast_hash": "8f4bca6414828fffcadd54ab70b03480",
+    "semantic_hash": "8f4bca6414828fffcadd54ab70b03480"
+  },
+  "tests/test_pdf_parser.py": {
+    "mtime": 1781604584.034894,
+    "ast_hash": "c2f7515926fd5ff985452d253efeace0",
+    "semantic_hash": "c2f7515926fd5ff985452d253efeace0"
+  },
+  "tests/test_qc_runner.py": {
+    "mtime": 1782281142.3379922,
+    "ast_hash": "78933504a36a3dfca965769f79bb93c8",
+    "semantic_hash": "78933504a36a3dfca965769f79bb93c8"
+  },
+  "CLAUDE.md": {
+    "mtime": 1782210109.9553988,
+    "ast_hash": "4f6c2b74305df3dd341cc5711e955817",
+    "semantic_hash": "4f6c2b74305df3dd341cc5711e955817"
+  },
+  "README.md": {
+    "mtime": 1782197739.935742,
+    "ast_hash": "4aafc089670c1b7b99ac1f357bad1f6d",
+    "semantic_hash": "4aafc089670c1b7b99ac1f357bad1f6d"
+  },
+  "codebase.md": {
+    "mtime": 1782110781.8963425,
+    "ast_hash": "583c234d4f43011d54fe9d17f61025c8",
+    "semantic_hash": "583c234d4f43011d54fe9d17f61025c8"
+  },
+  "models.yaml": {
+    "mtime": 1781699900.06025,
+    "ast_hash": "6bb3fa361a50780094b2652ab0aa6cfd",
+    "semantic_hash": "6bb3fa361a50780094b2652ab0aa6cfd"
+  },
+  "roadmap/features/feature1.md": {
+    "mtime": 1782210794.8743255,
+    "ast_hash": "f63755bad014f438945e92b9bfe6315c",
+    "semantic_hash": "f63755bad014f438945e92b9bfe6315c"
+  }
+}

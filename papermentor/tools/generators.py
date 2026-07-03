@@ -78,6 +78,22 @@ def generate_prerequisites(
 generate_prerequisites_tool = tool()(generate_prerequisites)
 
 
+def generate_prerequisite_concept(
+    concept_name: str, paper_context: str, arxiv_id: str
+) -> str:
+    """Generate a single prerequisite concept explanation.
+
+    Kept separate from generate_prerequisites (bundled) so each concept can be
+    QC'd and cached into the concept registry individually.
+    """
+    paper_context = _truncate_text(paper_context, max_chars=2000)
+    prompt = build_prereq_prompt(concept_name, paper_context)
+    return _run_model("prerequisites", prompt, arxiv_id)
+
+
+generate_prerequisite_concept_tool = tool()(generate_prerequisite_concept)
+
+
 def generate_section_walkthrough(
     section_title: str, section_text: str, arxiv_id: str
 ) -> str:
