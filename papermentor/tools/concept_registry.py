@@ -7,7 +7,7 @@ from langchain_core.tools import tool
 from papermentor.config import settings
 
 
-def _slugify(name: str) -> str:
+def slugify_concept(name: str) -> str:
     return name.lower().strip().replace(" ", "_").replace("-", "_")
 
 
@@ -26,7 +26,7 @@ def _save_index(index_path: Path, index_data: dict[str, str]) -> None:
 
 def lookup_concept(concept_name: str) -> Optional[str]:
     """Look up a concept's saved markdown by name."""
-    slug = _slugify(concept_name)
+    slug = slugify_concept(concept_name)
     concepts_dir = Path(settings.vault_path) / "concepts"
     index_path = concepts_dir / "index.json"
     index = _load_index(index_path)
@@ -43,7 +43,7 @@ lookup_concept_tool = tool()(lookup_concept)
 
 def save_concept(concept_name: str, markdown: str, source_paper_id: str) -> str:
     """Save a concept markdown entry and update the index."""
-    slug = _slugify(concept_name)
+    slug = slugify_concept(concept_name)
     concepts_dir = Path(settings.vault_path) / "concepts"
     concepts_dir.mkdir(parents=True, exist_ok=True)
     index_path = concepts_dir / "index.json"
