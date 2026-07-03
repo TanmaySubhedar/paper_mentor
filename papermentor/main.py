@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 import json
 import logging
 from datetime import datetime
@@ -11,8 +12,10 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
+from .agent.graph import run_prerequisites_pipeline
 from .agent.state import AgentState
 from .config import settings
+from .qc.runner import MAX_RETRIES, handle_qc_outcome, run_with_qc
 from .tools import (
     check_budget,
     check_synthesis_quality,
@@ -22,7 +25,6 @@ from .tools import (
     fetch_arxiv_metadata,
     generate_equation_glossary,
     generate_overview,
-    generate_prerequisites,
     generate_proof_deepdive,
     generate_section_walkthrough,
     generate_synthesis,
@@ -56,7 +58,9 @@ def _load_state(arxiv_id: str) -> AgentState:
     if not path.exists():
         raise FileNotFoundError(f"No checkpoint found for {arxiv_id}")
     raw = path.read_text(encoding="utf-8")
-    return json.loads(raw)
+    state = json.loads(raw)
+    state.setdefault("qc_results", {})
+    return state
 
 
 def _build_initial_state(arxiv_id: str, metadata: dict[str, object]) -> AgentState:
@@ -85,6 +89,7 @@ def _build_initial_state(arxiv_id: str, metadata: dict[str, object]) -> AgentSta
         human_input_reason=None,
         human_input_response=None,
         final_notes_path=None,
+        qc_results={},
     )
 
 
@@ -166,9 +171,12 @@ def _detect_paper_structure(state: AgentState) -> AgentState:
 def _build_overview_section(state: AgentState) -> AgentState:
     console.print(Panel("Generating paper overview"))
     introduction = (state.get("paper_manifest") or {}).get("introduction_text", "")
-    overview = generate_overview(
-        state["paper_abstract"], introduction, state["arxiv_id"]
+    overview, qc_result = run_with_qc(
+        generate_overview,
+        state["paper_abstract"], introduction, state["arxiv_id"],
+        profile="default", node="overview", arxiv_id=state["arxiv_id"],
     )
+    handle_qc_outcome(state, "overview", qc_result)
     _save_chunk(state, "overview", overview)
     _update_phase(state, "overview")
     return state
@@ -178,8 +186,8 @@ def _build_prerequisites_section(state: AgentState) -> AgentState:
     unknown = state.get("unknown_prereq_concepts") or []
     if unknown:
         console.print(Panel("Generating prerequisite concepts"))
-        prereq = generate_prerequisites(
-            unknown, state["raw_text"] or "", state["arxiv_id"]
+        prereq = run_prerequisites_pipeline(
+            state, unknown, state["raw_text"] or "", state["arxiv_id"]
         )
         _save_chunk(state, "prerequisites", prereq)
     else:
@@ -199,14 +207,17 @@ def _build_section_walkthroughs(state: AgentState) -> AgentState:
 
     console.print(Panel("Generating section walkthroughs"))
     for section in state["sections"]:
-        chunk_id = f"section_{section['id']}"
+        node_id = f"section_{section['id']}"
         if section.get("output"):
             continue
-        walkthrough = generate_section_walkthrough(
-            section["title"], section["raw_text"], state["arxiv_id"]
+        walkthrough, qc_result = run_with_qc(
+            generate_section_walkthrough,
+            section["title"], section["raw_text"], state["arxiv_id"],
+            profile="default", node=node_id, arxiv_id=state["arxiv_id"],
         )
+        handle_qc_outcome(state, node_id, qc_result)
         section["output"] = walkthrough
-        _save_chunk(state, chunk_id, walkthrough)
+        _save_chunk(state, node_id, walkthrough)
     _update_phase(state, "sections")
     return state
 
@@ -219,19 +230,20 @@ def _build_proof_deepdives(state: AgentState) -> AgentState:
 
     console.print(Panel("Generating proof deep dives"))
     for theorem in state["theorems"]:
-        chunk_id = f"theorem_{theorem['id']}"
+        tid = f"theorem_{theorem['id']}"
         if theorem.get("output"):
             continue
-        proof_output = generate_proof_deepdive(
-            theorem["label"],
-            theorem["raw_text"],
-            state["running_proof_summary"],
-            theorem.get("dependencies", {}),
+        proof_output, qc_result = run_with_qc(
+            generate_proof_deepdive,
+            theorem["label"], theorem["raw_text"],
+            state["running_proof_summary"], theorem.get("dependencies", {}),
             state["arxiv_id"],
+            profile="default", node=tid, arxiv_id=state["arxiv_id"],
         )
+        handle_qc_outcome(state, tid, qc_result)
         theorem["output"] = proof_output
         state["running_proof_summary"] += f"\n{proof_output}"
-        _save_chunk(state, chunk_id, proof_output)
+        _save_chunk(state, tid, proof_output)
     _update_phase(state, "theorems")
     return state
 
@@ -243,9 +255,12 @@ def _build_equation_glossary(state: AgentState) -> AgentState:
         return state
 
     console.print(Panel("Generating equation glossary"))
-    glossary = generate_equation_glossary(
-        json.dumps(state["equations"], ensure_ascii=False), state["arxiv_id"]
+    glossary, qc_result = run_with_qc(
+        generate_equation_glossary,
+        json.dumps(state["equations"], ensure_ascii=False), state["arxiv_id"],
+        profile="default", node="eq_glossary", arxiv_id=state["arxiv_id"],
     )
+    handle_qc_outcome(state, "eq_glossary", qc_result)
     _save_chunk(state, "eq_glossary", glossary)
     _update_phase(state, "glossary")
     return state
@@ -254,7 +269,12 @@ def _build_equation_glossary(state: AgentState) -> AgentState:
 def _build_synthesis(state: AgentState) -> AgentState:
     console.print(Panel("Generating final synthesis"))
     summary = _compose_chunk_summary(state)
-    synthesis = generate_synthesis(summary, state["arxiv_id"])
+    synthesis, qc_result = run_with_qc(
+        generate_synthesis,
+        summary, state["arxiv_id"],
+        profile="default", node="synthesis", arxiv_id=state["arxiv_id"],
+    )
+    handle_qc_outcome(state, "synthesis", qc_result)
     _save_chunk(state, "synthesis", synthesis)
     quality = check_synthesis_quality(synthesis, state["arxiv_id"])
     if quality.get("verdict") != "pass":
