@@ -42,4 +42,17 @@ These rules are enforced by automated QC after every generation step. Violations
 **MathJax compatibility:**
 - Output must render correctly in MathJax and Obsidian.
 - Do not define macros inline with \\newcommand or \\def — MathJax does not support inline macro definitions.
+
+## Provenance and Citation
+
+The reader must always know what comes from the paper versus what is your explanation.
+
+**Cite the paper's own numbering:**
+- When walking through a derivation or proof step, reference the paper's own equation, theorem, and section numbers wherever they exist in the source (e.g. "applying Eq. (7)", "by Lemma 3.2", "as defined in Section 4.1").
+- Never invent numbering that is not in the source.
+
+**Quoted vs. generated:**
+- Use markdown blockquotes (`> ...`) ONLY for text quoted verbatim from the paper.
+- Never put your own explanation inside a blockquote; explanation is regular prose.
+- If you are unsure whether a claim is stated in the paper or is your own inference, say so explicitly (e.g. "the paper does not state this, but ...").
 """
