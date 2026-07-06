@@ -83,3 +83,17 @@ def get_model_config(task_name: str) -> dict[str, Any]:
     if task_name not in settings.models:
         raise ValueError(f"Unknown model task: {task_name}")
     return settings.models[task_name]
+
+
+_DEFAULT_LIMITS: dict[str, Any] = {
+    # No truncation by default: long inputs are chunk-and-stitched instead.
+    # Free-tier providers (groq) opt back into truncation via models.yaml.
+    "truncate_chars": None,
+    "chunk_chars": 12000,
+}
+
+
+def get_provider_limits() -> dict[str, Any]:
+    """Per-provider input-size limits (an optional `limits` key in models.yaml)."""
+    configured = settings.models.get("limits") or {}
+    return {**_DEFAULT_LIMITS, **configured}

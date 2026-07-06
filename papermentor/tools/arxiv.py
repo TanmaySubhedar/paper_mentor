@@ -6,11 +6,28 @@ import arxiv
 import httpx
 from langchain_core.tools import tool
 
+# New-style (2301.01234, 2301.01234v2) or old-style (math.GT/0309136) IDs.
+_ARXIV_ID_RE = re.compile(
+    r"^(?:\d{4}\.\d{4,5}(?:v\d+)?|[a-z-]+(?:\.[A-Z]{2})?/\d{7}(?:v\d+)?)$"
+)
+
+
+def validate_arxiv_id(arxiv_id: str) -> str:
+    """Normalize and validate an arXiv ID; raise ValueError if malformed.
+
+    IDs are used to build vault paths and arxiv.org URLs, so anything that
+    doesn't match the arXiv ID grammar (e.g. path traversal like "../x")
+    must be rejected before it reaches the filesystem.
+    """
+    normalized = re.sub(r"^arxiv:", "", arxiv_id.strip(), flags=re.I)
+    if not _ARXIV_ID_RE.match(normalized):
+        raise ValueError(f"Invalid arXiv ID: {arxiv_id!r}")
+    return normalized
+
 
 def fetch_arxiv_metadata(arxiv_id: str) -> dict[str, object]:
     """Fetch metadata for an arXiv paper given its ID."""
-    normalized = arxiv_id.strip()
-    normalized = re.sub(r"^arxiv:", "", normalized, flags=re.I)
+    normalized = validate_arxiv_id(arxiv_id)
 
     client = arxiv.Client()
     search = arxiv.Search(id_list=[normalized])
@@ -35,8 +52,7 @@ fetch_arxiv_metadata_tool = tool()(fetch_arxiv_metadata)
 
 def download_pdf(arxiv_id: str, vault_path: str) -> str:
     """Download the arXiv paper PDF into the vault path."""
-    normalized = arxiv_id.strip()
-    normalized = re.sub(r"^arxiv:", "", normalized, flags=re.I)
+    normalized = validate_arxiv_id(arxiv_id)
     target_dir = Path(vault_path) / "papers" / normalized
     target_dir.mkdir(parents=True, exist_ok=True)
     output_path = target_dir / "paper.pdf"

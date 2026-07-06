@@ -28,7 +28,7 @@ class AgentState(TypedDict):
     authors: list[str]
     pdf_path: Optional[str]
     raw_text: Optional[str]
-    extraction_method: Optional[Literal["pymupdf", "nougat"]]
+    extraction_method: Optional[Literal["latex_source", "pymupdf", "nougat"]]
     extraction_quality_score: float
     paper_manifest: Optional[dict]
     sections: list[PaperSection]

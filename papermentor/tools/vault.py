@@ -5,6 +5,7 @@ from typing import Dict
 from langchain_core.tools import tool
 
 from papermentor.config import settings
+from papermentor.tools.enrich import PROVENANCE_LEGEND
 
 
 def save_chunk(arxiv_id: str, chunk_id: str, markdown: str) -> str:
@@ -26,8 +27,8 @@ def save_final_notes(
     base_dir = Path(settings.vault_path) / "papers" / arxiv_id
     base_dir.mkdir(parents=True, exist_ok=True)
     ordered_chunks = []
-    for key in ["overview", "prerequisites"]:
-        if key in chunks:
+    for key in ["overview", "prerequisites", "symbol_table"]:
+        if key in chunks and chunks[key]:
             ordered_chunks.append((key, chunks[key]))
     section_keys = sorted([k for k in chunks if k.startswith("section_")])
     for key in section_keys:
@@ -50,6 +51,7 @@ def save_final_notes(
     front_matter += f"processed_date: {date.today().isoformat()}\n"
     front_matter += "tags: [ml-paper, theoretical-ml]\n"
     front_matter += "---\n\n"
+    front_matter += PROVENANCE_LEGEND + "\n\n"
     body = front_matter + "\n\n".join(content for _, content in ordered_chunks)
     output_path = base_dir / "notes_final.md"
     output_path.write_text(body, encoding="utf-8")
