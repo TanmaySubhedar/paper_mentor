@@ -1,4 +1,9 @@
-from .arxiv import download_pdf, fetch_arxiv_metadata
+from .arxiv import download_pdf, fetch_arxiv_metadata, validate_arxiv_id
+from .latex_source import (
+    detect_structure_from_latex,
+    fetch_latex_source,
+    get_latex_source,
+)
 from .budget_tracker import check_budget, record_token_usage
 from .concept_registry import (
     list_concepts,
@@ -12,6 +17,8 @@ from .concept_registry import (
 from .generators import (
     check_synthesis_quality,
     check_synthesis_quality_tool,
+    generate_ask_answer,
+    generate_ask_answer_tool,
     generate_equation_glossary,
     generate_equation_glossary_tool,
     generate_overview,
@@ -24,9 +31,19 @@ from .generators import (
     generate_proof_deepdive_tool,
     generate_section_walkthrough,
     generate_section_walkthrough_tool,
+    generate_symbol_table,
+    generate_symbol_table_tool,
     generate_synthesis,
     generate_synthesis_tool,
 )
+from .enrich import (
+    PROVENANCE_LEGEND,
+    add_wikilinks,
+    blockquote_theorem_statement,
+    build_reading_order,
+    enrich_final_chunks,
+)
+from .longform import deepdive_proof_chunked, walkthrough_section_chunked
 from .nougat_runner import extract_text_nougat
 from .pdf_parser import (
     extract_text_pymupdf,
@@ -35,6 +52,7 @@ from .pdf_parser import (
     score_extraction_quality_tool,
 )
 from .structure_detection import detect_structure, detect_structure_tool
+from .symbols import harvest_symbols
 from .vault import save_chunk, save_chunk_tool, save_final_notes, save_final_notes_tool
 
 ALL_TOOLS = [
@@ -64,6 +82,11 @@ ALL_TOOLS = [
 __all__ = [
     "fetch_arxiv_metadata",
     "download_pdf",
+    "validate_arxiv_id",
+    "get_latex_source",
+    "fetch_latex_source",
+    "detect_structure_from_latex",
+    "extract_text_nougat",
     "extract_text_pymupdf",
     "score_extraction_quality",
     "detect_structure",
@@ -78,9 +101,19 @@ __all__ = [
     "generate_prerequisites",
     "generate_section_walkthrough",
     "generate_proof_deepdive",
+    "walkthrough_section_chunked",
+    "deepdive_proof_chunked",
+    "blockquote_theorem_statement",
+    "add_wikilinks",
+    "build_reading_order",
+    "enrich_final_chunks",
+    "PROVENANCE_LEGEND",
     "generate_equation_glossary",
+    "generate_symbol_table",
+    "harvest_symbols",
     "generate_synthesis",
     "check_synthesis_quality",
+    "generate_ask_answer",
     "save_chunk",
     "save_final_notes",
     "ALL_TOOLS",

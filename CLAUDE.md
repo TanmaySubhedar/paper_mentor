@@ -12,6 +12,7 @@ uv install
 uv run papermentor process 2301.01234
 uv run papermentor resume 2301.01234
 uv run papermentor retry 2301.01234 overview
+uv run papermentor ask 2301.01234 "why does Lemma 3.2 give the bound?"
 uv run papermentor stats
 uv run papermentor concepts list
 

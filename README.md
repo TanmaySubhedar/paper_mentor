@@ -24,6 +24,9 @@ uv run papermentor process 2301.01234   # process a paper
 uv run papermentor resume 2301.01234
 uv run papermentor retry 2301.01234 overview
 
+# ask a question about an already-processed paper
+uv run papermentor ask 2301.01234 "why does Lemma 3.2 give the bound?"
+
 # run tests
 uv run pytest -q
 ```

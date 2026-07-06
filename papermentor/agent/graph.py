@@ -1,19 +1,26 @@
+import json
 import logging
 from typing import Any
 
 from papermentor.tools import (
+    add_wikilinks,
+    blockquote_theorem_statement,
+    build_reading_order,
+    deepdive_proof_chunked,
     detect_structure,
+    enrich_final_chunks,
     generate_equation_glossary,
     generate_overview,
     generate_prerequisite_concept,
-    generate_proof_deepdive,
-    generate_section_walkthrough,
+    generate_symbol_table,
     generate_synthesis,
+    harvest_symbols,
     lookup_concept,
     save_chunk,
     save_concept,
     save_final_notes,
     slugify_concept,
+    walkthrough_section_chunked,
 )
 from papermentor.qc.runner import handle_qc_outcome, run_with_qc
 
@@ -74,7 +81,9 @@ def run_agent(state: AgentState) -> AgentState:
     try:
         # 1. Detect structure
         logger.info("Agent: detecting structure")
-        manifest = detect_structure(state["raw_text"], state["arxiv_id"])
+        manifest = detect_structure(
+            state["raw_text"], state["arxiv_id"], state.get("extraction_method")
+        )
         state["paper_manifest"] = manifest
         state["sections"] = manifest.get("sections", [])
         state["theorems"] = manifest.get("theorems", [])
@@ -106,14 +115,32 @@ def run_agent(state: AgentState) -> AgentState:
         for section in state.get("sections", []) or []:
             sid = f"section_{section['id']}"
             logger.info("Agent: generating walkthrough for %s", section.get("title"))
-            out, qc = run_with_qc(
-                generate_section_walkthrough,
-                section.get("title", ""), section.get("raw_text", ""), state["arxiv_id"],
-                profile="default", node=sid, arxiv_id=state["arxiv_id"],
+            out, qc = walkthrough_section_chunked(
+                section.get("title", ""), section.get("raw_text", ""),
+                state["arxiv_id"], sid,
             )
             handle_qc_outcome(state, sid, qc)
             save_chunk(state["arxiv_id"], sid, out)
             state["completed_outputs"][sid] = out
+
+        # 4b. Notation table (deterministic harvest, LLM meanings only)
+        if state.get("equations"):
+            harvested = harvest_symbols(state["equations"], state.get("sections", []))
+            if harvested:
+                logger.info("Agent: generating notation table")
+                context = state.get("paper_abstract", "") + "\n\n" + (
+                    (manifest or {}).get("introduction_text", "")
+                )
+                table_md, qc = run_with_qc(
+                    generate_symbol_table,
+                    json.dumps(harvested, ensure_ascii=False), context,
+                    state["arxiv_id"],
+                    profile="default", node="symbol_table",
+                    arxiv_id=state["arxiv_id"],
+                )
+                handle_qc_outcome(state, "symbol_table", qc)
+                save_chunk(state["arxiv_id"], "symbol_table", table_md)
+                state["completed_outputs"]["symbol_table"] = table_md
 
         # 5. Theorems / proofs
         for theorem in state.get("theorems", []) or []:
@@ -121,14 +148,17 @@ def run_agent(state: AgentState) -> AgentState:
             logger.info(
                 "Agent: generating proof deep dive for %s", theorem.get("label")
             )
-            out, qc = run_with_qc(
-                generate_proof_deepdive,
+            out, qc = deepdive_proof_chunked(
                 theorem.get("label", ""), theorem.get("raw_text", ""),
                 state.get("running_proof_summary", ""), theorem.get("dependencies", {}),
-                state["arxiv_id"],
-                profile="default", node=tid, arxiv_id=state["arxiv_id"],
+                state["arxiv_id"], tid,
             )
             handle_qc_outcome(state, tid, qc)
+            statement = blockquote_theorem_statement(
+                theorem.get("label", ""), theorem.get("raw_text", "")
+            )
+            if statement:
+                out = statement + "\n\n" + out
             save_chunk(state["arxiv_id"], tid, out)
             state["completed_outputs"][tid] = out
 
@@ -137,7 +167,7 @@ def run_agent(state: AgentState) -> AgentState:
             logger.info("Agent: generating equation glossary")
             glossary, qc = run_with_qc(
                 generate_equation_glossary,
-                __import__("json").dumps(state["equations"], ensure_ascii=False),
+                json.dumps(state["equations"], ensure_ascii=False),
                 state["arxiv_id"],
                 profile="default", node="eq_glossary", arxiv_id=state["arxiv_id"],
             )
@@ -159,12 +189,17 @@ def run_agent(state: AgentState) -> AgentState:
         save_chunk(state["arxiv_id"], "synthesis", synth)
         state["completed_outputs"]["synthesis"] = synth
 
-        # save final notes
+        # save final notes (with deterministic wikilink/reading-order pass)
+        final_chunks = enrich_final_chunks(
+            state["completed_outputs"],
+            state.get("sections", []) or [],
+            manifest.get("unknown_prereq_concepts") or [],
+        )
         final_path = save_final_notes(
             state["arxiv_id"],
             state["paper_title"],
             state.get("authors", []),
-            state["completed_outputs"],
+            final_chunks,
         )
         state["final_notes_path"] = final_path
         logger.info("Agent: finished; saved notes to %s", final_path)

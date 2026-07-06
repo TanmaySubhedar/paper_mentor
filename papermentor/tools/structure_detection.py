@@ -104,8 +104,51 @@ def _heuristic_structure_detection(raw_text: str) -> dict[str, Any]:
     }
 
 
-def detect_structure(raw_text: str, arxiv_id: str) -> dict[str, Any]:
-    """Detect paper structure, sections, theorems, and equations from raw text."""
+def _detect_prereq_concepts_llm(raw_text: str, arxiv_id: str) -> list[str]:
+    """Best-effort LLM pass for prerequisite concepts only.
+
+    Used by the deterministic LaTeX-source path, where sections/theorems/
+    equations come verbatim from source but concept detection still needs
+    a model. Failures degrade to an empty list, never an exception.
+    """
+    prompt = (
+        "List the prerequisite concepts a reader must already understand to "
+        "follow this paper, but which the paper itself does not define. "
+        "Return ONLY a JSON array of concept name strings, no other text.\n\n"
+        f"PAPER TEXT (excerpt):\n{raw_text[:8000]}"
+    )
+    try:
+        response_text = _run_model("structure_detection", prompt, arxiv_id)
+        parsed = json.loads(response_text)
+        if isinstance(parsed, list):
+            return [str(concept) for concept in parsed if str(concept).strip()]
+    except Exception:
+        logging.getLogger(__name__).warning(
+            "Prerequisite concept detection failed for %s; continuing without",
+            arxiv_id,
+        )
+    return []
+
+
+def detect_structure(
+    raw_text: str, arxiv_id: str, extraction_method: str | None = None
+) -> dict[str, Any]:
+    """Detect paper structure, sections, theorems, and equations from raw text.
+
+    When the text came from arXiv LaTeX source (extraction_method ==
+    "latex_source"), sections/theorems/equations are parsed deterministically
+    from the LaTeX environments — equations verbatim — and only prerequisite
+    concept detection uses the LLM.
+    """
+    if extraction_method == "latex_source":
+        from papermentor.tools.latex_source import detect_structure_from_latex
+
+        manifest = detect_structure_from_latex(raw_text)
+        manifest["unknown_prereq_concepts"] = _detect_prereq_concepts_llm(
+            raw_text, arxiv_id
+        )
+        return manifest
+
     truncated_text = raw_text[:10000]
     prompt = build_structure_prompt(truncated_text)
     try:

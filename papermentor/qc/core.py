@@ -26,6 +26,23 @@ class QCValidator(Protocol):
     def validate(self, text: str) -> ValidationResult: ...
 
 
+def merge_qc_results(node: str, results: list[QCResult]) -> QCResult:
+    """Aggregate per-chunk QCResults into one node-level result.
+
+    Used by chunk-and-stitch generation (tools.longform): passed is the AND
+    of all chunks, score the average, issues/validator_results concatenated.
+    """
+    if not results:
+        return QCResult(node=node, passed=True, score=1.0)
+    return QCResult(
+        node=node,
+        passed=all(r.passed for r in results),
+        score=sum(r.score for r in results) / len(results),
+        validator_results=[vr for r in results for vr in r.validator_results],
+        issues=[issue for r in results for issue in r.issues],
+    )
+
+
 class QCManager:
     def __init__(self, profiles: dict[str, list]):
         self._profiles = profiles
